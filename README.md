@@ -20,12 +20,11 @@ Import this runbook into your Automation account, and [start](https://docs.micro
   run when the **Update Azure Modules** button is pushed or when this runbook is invoked directly
   via ARM API for this Automation account. If this is not what you want, specify a different name
   when importing this runbook.
-* **Azure** and **AzureRM.\*** modules are currently supported by default.
-* The new [Azure PowerShell Az modules](https://docs.microsoft.com/powershell/azure/new-azureps-module-az)
-  are also supported. You **must** supply the `AzureModuleClass` runbook parameter with `Az` if
-  your runbooks use only Az modules to avoid conflicts. More information can be found in the
-  [Microsoft Docs](https://docs.microsoft.com/azure/automation/az-modules) and
-  issue [#5](https://github.com/microsoft/AzureAutomation-Account-Modules-Update/issues/5).
+* The runbook defaults to `AzureRM`. To use only Az modules, set the
+  `AzureModuleClass` runbook parameter to `Az`. For guidance on module
+  compatibility and migration, see
+  [Manage modules in Azure Automation](https://learn.microsoft.com/azure/automation/shared-resources/modules)
+  and issue [#5](https://github.com/microsoft/AzureAutomation-Account-Modules-Update/issues/5).
 * Before starting this runbook, make sure your Automation account has a System assigned Managed Identity created.
 * You can use this code as a regular PowerShell script instead of a runbook: just login to Azure
   using the [Connect-AzureRmAccount](https://docs.microsoft.com/powershell/module/azurerm.profile/connect-azurermaccount)
